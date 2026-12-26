@@ -31,6 +31,18 @@ Verification run on 26 December 2026:
 The browser checks were run ad hoc and are not yet part of the repository or CI.
 Automated accessibility results are not a certification.
 
+### Deployment
+
+The owner deployed the prototype on Vercel (Frankfurt) and pointed
+`francaisjuridique.be` to it on 26 December 2026. The apex redirects to
+`www.francaisjuridique.be`. Pages carry `noindex, nofollow`.
+
+Checked on the live site with plain HTTP requests on 26 December 2026: four pages
+return 200 in Dutch, French via the language cookie, exercise flow (empty, wrong,
+right), key absent before an attempt, logo and icon served, security headers and
+HTTPS redirect present. Vercel's security checkpoint blocked the automated browser,
+so the accessibility scan was not repeated on the live site.
+
 ### Not done
 
 - A vector (SVG) version of the logo; the supplied file is a PNG.
@@ -42,7 +54,6 @@ Automated accessibility results are not a certification.
 
 ### Open gates and owner decisions
 
-- Confirm that `francaisjuridique.be` is only parked and has no site to preserve.
 - This repository is public; the specification called for a private one.
 - Approve the architecture, scope, data flow and budget before Phase 1.
 - Syllabus, textbook rights, controller and processor roles, AI provider, retention.
