@@ -14,7 +14,7 @@ Progress and gates: `docs/implementation-status.md` (update it with every change
   the repository, logs, screenshots or CI. This repository is public.
 - No deployment, DNS change, paid service, real AI provider or real student data
   without the owner's explicit approval.
-- No university or publisher logo. Brand assets come from `assets/brand/` only.
+- No university or publisher logo. Brand assets derive from `assets/brand/logo-original.png` only; never redraw the logo.
 - Answer keys stay in `server-only` modules and reach the browser only after an attempt.
 - Demo content is original, marked as demo, and awaits teacher review. Never invent
   textbook sections, page references or citations.

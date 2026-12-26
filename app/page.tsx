@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Card, DemoTag, Page } from "@/components/ui";
+import { Tricolore } from "@/components/site-header";
 import { getDictionary } from "@/lib/i18n";
 
 export default async function HomePage() {
@@ -11,7 +12,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-5xl px-5 py-14 sm:py-20">
           <p className="text-sm font-semibold uppercase tracking-widest text-navy">{h.eyebrow}</p>
           <h1 className="mt-4 max-w-3xl text-4xl sm:text-5xl">{h.title}</h1>
-          <div aria-hidden="true" className="mt-6 h-1 w-16 bg-gold" />
+          <Tricolore className="mt-6 h-1 w-40" />
           <p className="mt-6 max-w-2xl text-lg">{h.lead}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link

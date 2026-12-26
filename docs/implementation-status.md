@@ -8,8 +8,8 @@ Last updated: 26 December 2026.
 
 - Next.js 16 App Router scaffold, TypeScript strict, Tailwind 4, self-hosted
   Source Serif 4 and Inter, npm lockfile.
-- Visual identity from the specified palette (navy, ivory, gold accent, ink) with a
-  text wordmark.
+- Visual identity built on the owner's logo (received 26 December 2026): logo in
+  the header, favicon from its figure, tricolour rule, specified palette.
 - Bilingual interface (nl-BE default, fr-BE switch) with `lang` attributes.
 - Landing page, student home, glossary with 12 original demo terms, one
   multiple-choice exercise whose key is held in a server-only module.
@@ -33,7 +33,7 @@ Automated accessibility results are not a certification.
 
 ### Not done
 
-- Approved logo: not received. The wordmark is a placeholder.
+- A vector (SVG) version of the logo; the supplied file is a PNG.
 - Manual keyboard, screen reader and 200% zoom review.
 - Content Security Policy (planned with authentication in Phase 1).
 - Authentication, database, RLS, teacher area, AI, voice: not started.
@@ -42,7 +42,6 @@ Automated accessibility results are not a certification.
 
 ### Open gates and owner decisions
 
-- Supply the logo in `assets/brand/`.
 - Confirm that `francaisjuridique.be` is only parked and has no site to preserve.
 - This repository is public; the specification called for a private one.
 - Approve the architecture, scope, data flow and budget before Phase 1.

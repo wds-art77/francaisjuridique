@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { setLocale } from "@/app/actions";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import logo from "@/public/brand/logo.png";
 
 const LANGS: { locale: Locale; short: string; name: string }[] = [
   { locale: "nl-BE", short: "NL", name: "Nederlands" },
@@ -15,36 +17,43 @@ export function SiteHeader({ t, locale }: { t: Dictionary; locale: Locale }) {
     { href: "/prototype/exercice", label: t.nav.exercice },
   ];
   return (
-    <header className="on-navy bg-navy text-ivory border-b-4 border-gold">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4">
-        {/* Text wordmark only. The approved logo replaces it once supplied in assets/brand/. */}
-        <Link href="/" className="font-serif text-2xl text-ivory no-underline" lang="fr-BE">
-          FrançaisJuridique<span className="text-gold">.be</span>
-        </Link>
-        <form action={setLocale} aria-label={t.languageSwitch} className="flex gap-1">
-          {LANGS.map((lang) => (
-            <button
-              key={lang.locale}
-              type="submit"
-              name="locale"
-              value={lang.locale}
-              lang={lang.locale}
-              aria-label={lang.name}
-              aria-pressed={lang.locale === locale}
-              className={
-                "min-h-11 min-w-11 rounded border px-3 text-sm font-semibold " +
-                (lang.locale === locale
-                  ? "border-ivory bg-ivory text-navy"
-                  : "border-ivory/60 text-ivory hover:bg-ivory/10")
-              }
-            >
-              {lang.short}
-            </button>
-          ))}
-        </form>
+    <header>
+      <div className="bg-white">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4">
+          <Link href="/" className="block">
+            <Image
+              src={logo}
+              alt="FrançaisJuridique.be, le français du droit"
+              lang="fr-BE"
+              priority
+              sizes="(min-width: 640px) 300px, 220px"
+              className="h-auto w-[220px] sm:w-[300px]"
+            />
+          </Link>
+          <form action={setLocale} aria-label={t.languageSwitch} className="flex gap-1">
+            {LANGS.map((lang) => (
+              <button
+                key={lang.locale}
+                type="submit"
+                name="locale"
+                value={lang.locale}
+                lang={lang.locale}
+                aria-label={lang.name}
+                aria-pressed={lang.locale === locale}
+                className={
+                  "min-h-11 min-w-11 rounded border border-navy px-3 text-sm font-semibold " +
+                  (lang.locale === locale ? "bg-navy text-ivory" : "text-navy hover:bg-ivory")
+                }
+              >
+                {lang.short}
+              </button>
+            ))}
+          </form>
+        </div>
       </div>
-      <nav aria-label={t.nav.label} className="mx-auto max-w-5xl px-5 pb-3">
-        <ul className="flex flex-wrap gap-x-6 gap-y-1">
+      <Tricolore className="h-1" />
+      <nav aria-label={t.nav.label} className="on-navy bg-navy">
+        <ul className="mx-auto flex max-w-5xl flex-wrap gap-x-6 gap-y-1 px-5 py-1">
           {links.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="inline-block py-2 text-ivory underline-offset-4">
@@ -55,5 +64,16 @@ export function SiteHeader({ t, locale }: { t: Dictionary; locale: Locale }) {
         </ul>
       </nav>
     </header>
+  );
+}
+
+/** Decorative rule taken from the logo: blue, white, red. */
+export function Tricolore({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={"flex " + className}>
+      <span className="flex-1 bg-[#0b2a7a]" />
+      <span className="flex-1 bg-[#e4e4e4]" />
+      <span className="flex-1 bg-[#b3121f]" />
+    </div>
   );
 }
