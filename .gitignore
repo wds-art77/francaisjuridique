@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+*.log
+.env*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+# Raw textbook files and other protected sources never enter Git.
+sources-private/
