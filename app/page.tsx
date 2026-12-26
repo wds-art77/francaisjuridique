@@ -103,13 +103,12 @@ export default async function HomePage() {
               {h.accessTitle}
             </h2>
             <p className="mt-2 max-w-2xl">{h.access}</p>
-            <button
-              type="button"
-              disabled
-              className="mt-4 min-h-11 cursor-not-allowed rounded border border-muted px-5 font-semibold text-muted"
+            <Link
+              href="/connexion"
+              className="mt-4 inline-flex min-h-11 items-center rounded border border-navy px-5 font-semibold text-navy no-underline hover:bg-ivory"
             >
-              {h.accessButton}
-            </button>
+              {t.account.login}
+            </Link>
           </Card>
         </section>
 

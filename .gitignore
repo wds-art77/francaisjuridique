@@ -9,3 +9,7 @@ out
 next-env.d.ts
 # Raw textbook files and other protected sources never enter Git.
 sources-private/
+
+# Local Supabase CLI state
+supabase/.temp/
+supabase/.branches/

@@ -6,7 +6,8 @@ Progress and gates: `docs/implementation-status.md` (update it with every change
 ## Commands
 
 - `npm ci`, `npm run dev`
-- `npm run typecheck`, `npm run lint`, `npm run build` must pass before a commit
+- `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` must pass before a commit
+- Local Supabase: `npx supabase start`; journey test: `tests/e2e/journey.cjs`
 
 ## Rules
 
@@ -23,4 +24,11 @@ Progress and gates: `docs/implementation-status.md` (update it with every change
 - Target WCAG 2.2 AA. Gold `#B18A49` is an accent for rules and borders on light
   backgrounds, never body text there. No colour-only status.
 - No AI scoring, ranking, proficiency inference or adaptive progression.
+- Roles come from `memberships` only, checked through `requireMember()` on every
+  protected page and route. Every new table needs RLS, explicit grants and a test in
+  `tests/integration/rls.test.ts`.
+- The service-role client is for invitations, revocations and the usage ledger only,
+  after the caller is authorised.
+- AI: one configured provider, no fallback, fail closed. Log token counts and codes,
+  never messages or replies. Prompts are versioned in `lib/ai/prompts/`.
 - Do not mark work done because code exists; record the verification that was run.

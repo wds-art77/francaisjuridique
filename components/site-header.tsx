@@ -9,12 +9,18 @@ const LANGS: { locale: Locale; short: string; name: string }[] = [
   { locale: "fr-BE", short: "FR", name: "Français" },
 ];
 
-export function SiteHeader({ t, locale }: { t: Dictionary; locale: Locale }) {
+type Viewer = { role: "student" | "teacher" | "admin" } | null;
+
+export function SiteHeader({ t, locale, viewer }: { t: Dictionary; locale: Locale; viewer: Viewer }) {
   const links = [
     { href: "/", label: t.nav.home },
-    { href: "/prototype/parcours", label: t.nav.parcours },
+    viewer
+      ? { href: "/dashboard", label: t.account.dashboard }
+      : { href: "/prototype/parcours", label: t.nav.parcours },
     { href: "/prototype/lexique", label: t.nav.lexique },
     { href: "/prototype/exercice", label: t.nav.exercice },
+    ...(viewer ? [{ href: "/tuteur", label: t.account.tutor }] : []),
+    ...(viewer && viewer.role !== "student" ? [{ href: "/enseignant", label: t.account.teacher }] : []),
   ];
   return (
     <header>
@@ -53,7 +59,7 @@ export function SiteHeader({ t, locale }: { t: Dictionary; locale: Locale }) {
       </div>
       <Tricolore className="h-1" />
       <nav aria-label={t.nav.label} className="on-navy bg-navy">
-        <ul className="mx-auto flex max-w-5xl flex-wrap gap-x-6 gap-y-1 px-5 py-1">
+        <ul className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-1 px-5 py-1">
           {links.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="inline-block py-2 text-ivory underline-offset-4">
@@ -61,6 +67,19 @@ export function SiteHeader({ t, locale }: { t: Dictionary; locale: Locale }) {
               </Link>
             </li>
           ))}
+          <li className="sm:ml-auto">
+            {viewer ? (
+              <form action="/auth/deconnexion" method="post">
+                <button type="submit" className="min-h-11 py-2 text-ivory underline underline-offset-4">
+                  {t.account.logout}
+                </button>
+              </form>
+            ) : (
+              <Link href="/connexion" className="inline-block py-2 text-ivory underline-offset-4">
+                {t.account.login}
+              </Link>
+            )}
+          </li>
         </ul>
       </nav>
     </header>

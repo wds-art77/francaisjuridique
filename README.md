@@ -3,8 +3,9 @@
 Independent bilingual practice companion for legal French, designed by
 Werner-Édouard de Saeger van Nattenhaesdonck for Dutch-speaking law students.
 
-**Status: Phase 0 design prototype.** Synthetic demo content only. No login, no
-database, no AI, no student data. All content awaits teacher review. Not affiliated
+**Status: prototype with invitation sign-in and an AI tutor, both off until
+configured.** Synthetic demo content only, awaiting teacher review. No real student
+data. Not affiliated
 with or endorsed by any university or publisher.
 
 ## Run locally
@@ -21,6 +22,7 @@ npm run dev        # http://localhost:3000
 ```bash
 npm run typecheck
 npm run lint
+npm test
 npm run build
 ```
 
@@ -38,6 +40,7 @@ stored in one functional cookie.
 
 ## Documentation
 
+- `docs/setup.md`: connecting Supabase, Vercel and the Claude API
 - `docs/specification.md`: requirements baseline
 - `docs/master-prompt.md`: operating protocol and phases
 - `docs/implementation-status.md`: what is done, how it was verified, open gates

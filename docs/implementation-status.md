@@ -43,12 +43,61 @@ right), key absent before an attempt, logo and icon served, security headers and
 HTTPS redirect present. Vercel's security checkpoint blocked the automated browser,
 so the accessibility scan was not repeated on the live site.
 
+## Accounts and AI tutor (started 26 December 2026)
+
+Owner decisions on 26 December 2026: first users are the owner and test accounts
+only; sign-in by invitation and e-mailed link; Claude API as provider; a Supabase
+project created by the owner.
+
+### Done and verified locally
+
+- Schema with row-level security: cohorts, profiles, memberships (roles), AI usage
+  ledger, audit events. Atomic budget reservation and settlement functions.
+- Sign-in by one-time e-mailed link for invited addresses only; sign-out; server-side
+  membership check on every protected page and API call.
+- Teacher page: member list, give access, revoke access, month totals of AI use.
+- Tutor: `/tuteur` and `/api/tutor`, structured reply, daily turn limit, monthly cap,
+  no conversation storage, citations stripped unless retrieved (none exist yet).
+- Provider adapter with a fake provider and a Claude API provider. No fallback.
+- Fail-closed configuration: with no keys the site stays the public prototype.
+
+| Check | Method | Result |
+|---|---|---|
+| Unit and policy tests | `npm test` (41 tests; policies run against the real migration in an in-process Postgres) | pass |
+| Lint, types, build | `npm run lint`, `npm run typecheck`, `npm run build` | pass |
+| Migration on Supabase | `npx supabase start` applies it to a local Supabase | applied |
+| Journey in a browser | `tests/e2e/journey.cjs` against local Supabase, fake provider: 17 checks covering neutral reply to an uninvited address, link sign-in, invitation, student blocked from the teacher page, two tutor turns, daily limit, totals, revocation, sign-out | pass |
+| Direct database API as a student | own membership only, no usage rows of others, role change 403, budget functions 403, cohort totals 403, audit log 403; anonymous 401; open sign-up refused | as intended |
+| Link reuse | same link opened in a second browser | refused |
+| No keys configured | protected pages redirect to sign-in, tutor API 401 or 403, health reports both features off | as intended |
+
+### Not verified
+
+- **No real call to the Claude API has been made.** No key was available in
+  development. The provider code follows the SDK documentation and type-checks,
+  but its first real request will happen on the live site.
+- The owner's hosted Supabase project and its e-mail delivery.
+- Concurrency of the budget lock under real parallel load (the logic is tested
+  sequentially only).
+- Accessibility scan and manual review of the new pages.
+
+### Not built yet
+
+- Teacher multi-factor sign-in, session revocation on demand, rate limiting per IP.
+- Source registry, retrieval and citations (the tutor has no sources).
+- Error-report form, privacy export and deletion, saved history.
+- Privacy notice, data map, AI Act assessment, threat model.
+- The journey test in CI.
+
+Real students must not be invited until the privacy and institutional gates in
+the specification are met.
+
 ### Not done
 
 - A vector (SVG) version of the logo; the supplied file is a PNG.
 - Manual keyboard, screen reader and 200% zoom review.
 - Content Security Policy (planned with authentication in Phase 1).
-- Authentication, database, RLS, teacher area, AI, voice: not started.
+- Voice: not started.
 - Privacy notice, data map, AI Act assessment, threat model: not started.
 - Demo content has not been reviewed by a teacher.
 
